@@ -1,282 +1,333 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
-import { ref, computed } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DarkModeToggle from '@/components/DarkModeToggle.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
-const isMenuOpen = ref(false)
 const { t, locale } = useI18n()
-
-function toggleMenu() {
-  isMenuOpen.value = !isMenuOpen.value
-}
+const route = useRoute()
+const menuOpen = ref(false)
 
 const navLinks = computed(() => [
-  { name: 'home', label: t('nav.home'), path: '/' },
+  { name: 'home', label: t('nav.home'), path: '' },
   { name: 'projects', label: t('nav.projects'), path: '/projects' },
   { name: 'contact', label: t('nav.contact'), path: '/contact' },
 ])
 
-// Get current locale
-const currentLocale = computed(() => locale.value)
+const isActive = (name: string) =>
+  route.name === name || (name === 'projects' && route.name === 'project-detail')
+
+// Pages are keyed without the locale so switching language doesn't remount them
+const pageKey = computed(() => route.path.replace(/^\/(en|fi|zh)/, '') || '/')
+
+watch(
+  () => route.fullPath,
+  () => (menuOpen.value = false),
+)
 </script>
 
 <template>
-  <header>
-    <div class="header-container">
-      <div class="left-section">
-        <img alt="Vue logo" class="logo" src="@/assets/logo.png" width="150" height="150" />
-        <h1 class="port-header">
-          <RouterLink :to="`/${currentLocale}`">miikamenk</RouterLink>
-        </h1>
-      </div>
+  <header class="site-header" :class="{ 'menu-open': menuOpen }">
+    <div class="header-inner">
+      <RouterLink :to="`/${locale}`" class="brand" aria-label="miikamenk home">
+        <img alt="" class="logo" src="@/assets/logo.png" width="36" height="36" />
+        <span class="brand-name">miikamenk</span>
+      </RouterLink>
 
-      <nav class="desktop-nav">
-        <RouterLink v-for="link in navLinks" :key="link.name" :to="`/${currentLocale}${link.path}`">
-          {{ link.label }}
+      <nav class="desktop-nav" aria-label="Main">
+        <RouterLink
+          v-for="link in navLinks"
+          :key="link.name"
+          :to="`/${locale}${link.path}`"
+          class="nav-link"
+          :class="{ active: isActive(link.name) }"
+        >
+          <Transition name="label" mode="out-in">
+            <span :key="link.label">{{ link.label }}</span>
+          </Transition>
         </RouterLink>
       </nav>
 
-      <div class="right-section">
+      <div class="controls">
         <DarkModeToggle />
         <LanguageSwitcher />
-      </div>
-
-      <div class="mobile-nav">
-        <button @click="toggleMenu" class="menu-button">☰</button>
-        <div v-if="isMenuOpen" class="dropdown-menu">
-          <RouterLink
-            v-for="link in navLinks"
-            :key="link.name"
-            :to="`/${currentLocale}${link.path}`"
-            @click="toggleMenu"
-          >
-            {{ link.label }}
-          </RouterLink>
-          <div class="mobile-controls">
-            <DarkModeToggle />
-            <LanguageSwitcher />
-          </div>
-        </div>
+        <button
+          type="button"
+          class="burger"
+          :aria-expanded="menuOpen"
+          aria-controls="mobile-menu"
+          aria-label="Menu"
+          @click="menuOpen = !menuOpen"
+        >
+          <span /><span /><span />
+        </button>
       </div>
     </div>
-  </header>
 
-  <div class="content">
-    <RouterView v-slot="{ Component, route }">
-      <transition name="page" mode="out-in" appear>
-        <component :is="Component" :key="route.path" />
-      </transition>
+    <Transition name="menu">
+      <nav v-if="menuOpen" id="mobile-menu" class="mobile-nav" aria-label="Main">
+        <RouterLink
+          v-for="(link, i) in navLinks"
+          :key="link.name"
+          :to="`/${locale}${link.path}`"
+          class="mobile-link"
+          :class="{ active: isActive(link.name) }"
+          :style="{ transitionDelay: `${i * 40}ms` }"
+        >
+          {{ link.label }}
+        </RouterLink>
+      </nav>
+    </Transition>
+  </header>
+  <div v-if="menuOpen" class="menu-scrim" @click="menuOpen = false" />
+
+  <main class="content">
+    <RouterView v-slot="{ Component }">
+      <Transition name="page" mode="out-in" appear>
+        <component :is="Component" :key="pageKey" />
+      </Transition>
     </RouterView>
-  </div>
+  </main>
 </template>
 
 <style scoped>
-header {
-  width: 100%;
+.site-header {
   position: fixed;
-  top: 0;
-  left: 0;
-  background: var(--color-background);
+  inset: 0 0 auto;
   z-index: 1000;
-  box-shadow: var(--shadow-md);
+  background: color-mix(in srgb, var(--color-background) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.content {
+.header-inner {
+  max-width: 1280px;
+  height: var(--header-h);
   margin: 0 auto;
-  box-sizing: border-box;
-}
-
-.header-container {
-  margin: 0 auto;
-  padding: 0.5rem 1rem;
+  padding: 0 1.25rem;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.left-section {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+  border-radius: 999px;
+  color: var(--color-heading);
+  font-weight: 800;
+}
+
+.brand:hover {
+  background: transparent;
+  color: var(--color-heading);
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  transition: transform 0.4s var(--ease-spring);
+}
+
+.brand:hover .logo {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.desktop-nav {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--color-background-mute);
+  border: 1px solid var(--color-border);
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition:
+    color 0.2s,
+    background-color 0.25s var(--ease-smooth),
+    box-shadow 0.25s;
+}
+
+.nav-link:hover {
+  color: var(--color-heading);
+  background: transparent;
+}
+
+.nav-link.active {
+  color: var(--color-heading);
+  background: var(--color-background-soft);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+
+.nav-link span {
+  display: inline-block;
+}
+
+.controls {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.logo {
-  width: 50px;
-  height: 50px;
-}
-
-.port-header {
-  font-size: 1.5rem;
-  font-weight: 900;
-  margin: 0;
-  color: var(--color-text);
-}
-
-@media (min-width: 768px) {
-  .header-container {
-    padding: 0.75rem 2rem;
-  }
-
-  .left-section {
-    gap: 0.75rem;
-  }
-
-  .logo {
-    width: 100px;
-    height: 100px;
-  }
-
-  .port-header {
-    font-size: 2.5rem;
-  }
-}
-
-.desktop-nav {
-  display: flex;
-  gap: 2rem;
-}
-
-.right-section {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.desktop-nav a {
-  text-decoration: none;
-  color: var(--color-text);
-  font-size: 1.05rem;
-  padding: 0.25rem 0.5rem;
+.burger {
+  display: none;
   position: relative;
-  transition: color 0.2s var(--ease-smooth);
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  min-width: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background-soft);
+  cursor: pointer;
 }
 
-.desktop-nav a:hover {
-  color: var(--accent-hover);
-  font-weight: 600;
-}
-
-.desktop-nav a::after {
-  content: '';
+.burger span {
   position: absolute;
-  bottom: -4px;
-  left: 0;
+  left: 11px;
+  right: 11px;
   height: 2px;
-  width: 0%;
-  background: var(--accent-color);
-  transition: width 0.25s var(--ease-smooth);
+  border-radius: 2px;
+  background: var(--color-heading);
+  transition:
+    transform 0.3s var(--ease-spring),
+    opacity 0.2s;
 }
 
-.desktop-nav a:hover::after,
-.desktop-nav a.router-link-exact-active::after {
-  width: 100%;
+.burger span:nth-child(1) {
+  top: 13px;
+}
+.burger span:nth-child(2) {
+  top: 19px;
+}
+.burger span:nth-child(3) {
+  top: 25px;
 }
 
-.desktop-nav a.router-link-exact-active {
-  color: var(--accent-color);
-  font-weight: 600;
+.menu-open .burger span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.menu-open .burger span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.menu-open .burger span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .mobile-nav {
-  display: none;
-  position: relative;
-}
-
-.menu-button {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: var(--color-text);
-  padding: 0.75rem;
-  border-radius: 8px;
-  transition: all 0.2s var(--ease-smooth);
-  min-width: 44px;
-  min-height: 44px;
-}
-
-.menu-button:hover {
-  background-color: var(--accent-light);
-  color: var(--accent-color);
-  font-weight: 600;
-}
-
-.dropdown-menu {
-  position: absolute;
-  top: 110%;
-  right: 0;
-  background: var(--color-background);
-  box-shadow: var(--shadow-lg);
-  border-radius: 8px;
-  padding: 0.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  min-width: 160px;
-  animation: fadeIn 0.3s var(--ease-smooth);
-  border: 1px solid var(--color-border);
+  padding: 0.5rem 1rem 1rem;
+  border-top: 1px solid var(--color-border);
 }
 
-.dropdown-menu a {
-  text-decoration: none;
-  color: var(--color-text);
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  transition: all 0.2s var(--ease-smooth);
-  font-size: 1rem;
-  min-height: 44px;
+.mobile-link {
   display: flex;
   align-items: center;
+  min-height: 48px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  color: var(--color-heading);
+  font-size: 1.05rem;
+  font-weight: 500;
+  transition:
+    opacity 0.25s,
+    transform 0.3s var(--ease-spring),
+    background-color 0.2s;
 }
 
-.dropdown-menu a:hover {
-  background-color: var(--accent-light);
-  color: var(--accent-color);
-}
-
-.dropdown-menu a.router-link-exact-active {
-  background-color: var(--accent-medium);
+.mobile-link.active {
+  background: var(--accent-light);
   color: var(--accent-color);
   font-weight: 600;
 }
 
-@media (max-width: 768px) {
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.25);
+  animation: fade 0.2s both;
+}
+
+.menu-enter-active,
+.menu-leave-active {
+  transition:
+    opacity 0.2s,
+    max-height 0.3s var(--ease-smooth);
+  max-height: 300px;
+  overflow: hidden;
+}
+
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
+  max-height: 0;
+}
+
+.menu-enter-from .mobile-link {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.label-enter-active,
+.label-leave-active {
+  transition:
+    opacity 0.15s,
+    transform 0.18s var(--ease-smooth);
+}
+.label-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.label-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.content {
+  padding-top: var(--header-h);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
   .desktop-nav {
     display: none;
   }
-  .mobile-nav {
+  .burger {
     display: block;
   }
-  .right-section {
-    display: none;
+  .header-inner {
+    padding: 0 0.85rem;
   }
-
-  .mobile-controls {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem;
-    border-top: 1px solid var(--color-border);
-    margin-top: 0.5rem;
-  }
-}
-
-@media (min-width: 769px) {
-  .mobile-nav {
-    display: none;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  .brand-name {
+    font-size: 1.1rem;
   }
 }
 </style>

@@ -1,141 +1,122 @@
+<script setup lang="ts">
+import { useId } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useTheme } from '@/composables/useTheme'
+
+const { isDark, toggleTheme } = useTheme()
+const { t } = useI18n()
+const maskId = `theme-mask-${useId()}`
+
+function onClick(e: MouseEvent) {
+  const el = e.currentTarget as HTMLElement
+  const r = el.getBoundingClientRect()
+  toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
+}
+</script>
+
 <template>
   <button
-    @click="toggleTheme"
+    type="button"
     class="theme-toggle"
-    :class="{ 'dark-mode': isDark }"
-    :title="$t('theme.toggle')"
-    aria-label="Toggle dark mode"
+    :class="{ dark: isDark }"
+    :title="isDark ? t('theme.light') : t('theme.dark')"
+    :aria-label="t('theme.toggle')"
+    :aria-pressed="isDark"
+    @click="onClick"
   >
-    <div class="toggle-track">
-      <div class="toggle-thumb">
-        <span class="icon">{{ isDark ? '☀️' : '🌙' }}</span>
-      </div>
-    </div>
-    <span class="sr-only">{{ $t('theme.toggle') }}</span>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <mask :id="maskId">
+        <rect x="0" y="0" width="24" height="24" fill="white" />
+        <circle class="moon-bite" cx="24" cy="4" r="7" fill="black" />
+      </mask>
+      <circle class="core" cx="12" cy="12" r="5" :mask="`url(#${maskId})`" fill="currentColor" />
+      <g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M12 1.5v2" />
+        <path d="M12 20.5v2" />
+        <path d="M4.6 4.6l1.4 1.4" />
+        <path d="M18 18l1.4 1.4" />
+        <path d="M1.5 12h2" />
+        <path d="M20.5 12h2" />
+        <path d="M4.6 19.4L6 18" />
+        <path d="M18 6l1.4-1.4" />
+      </g>
+    </svg>
   </button>
 </template>
 
-<script setup>
-import { computed } from 'vue'
-import { useTheme } from '@/composables/useTheme'
-import { useI18n } from 'vue-i18n'
-
-const { toggleTheme, isDark } = useTheme()
-const { t } = useI18n()
-</script>
-
 <style scoped>
 .theme-toggle {
-  position: relative;
-  width: 60px;
-  height: 32px;
-  background: transparent;
-  border: none;
-  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  min-width: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background-soft);
+  color: var(--color-heading);
   cursor: pointer;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s var(--ease-spring);
 }
 
-.toggle-track {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent-color) 0%, var(--color-background-soft) 100%);
-  border-radius: 12px;
-  transition: all 0.3s ease;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+.theme-toggle:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
 }
 
-.theme-toggle.dark-mode .toggle-track {
-  background: linear-gradient(90deg, var(--color-background-soft) 5%, var(--accent-color) 100%);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+.theme-toggle:active {
+  transform: scale(0.9);
 }
 
-.toggle-thumb {
-  position: absolute;
-  top: 5px;
-  left: 2px;
-  width: 34px;
-  height: 34px;
-  background: white;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+svg {
+  overflow: visible;
 }
 
-.theme-toggle.dark-mode .toggle-thumb {
-  left: 24px;
-  background: #2d3748;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+.core {
+  transform-origin: center;
+  transition:
+    r 0.45s var(--ease-spring),
+    transform 0.45s var(--ease-spring);
 }
 
-.icon {
-  font-size: 12px;
-  line-height: 1;
-  transition: all 0.3s ease;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+.moon-bite {
+  transition:
+    cx 0.45s var(--ease-smooth),
+    cy 0.45s var(--ease-smooth);
 }
 
-.theme-toggle.dark-mode .icon {
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+.rays {
+  transform-origin: center;
+  transition:
+    transform 0.5s var(--ease-spring),
+    opacity 0.3s;
 }
 
-.theme-toggle:hover .toggle-track {
-  transform: scale(1.05);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+/* dark: show a moon (bigger circle with a bite), hide the rays */
+.dark .core {
+  r: 9px;
+  transform: rotate(-30deg);
 }
 
-.theme-toggle.dark-mode:hover .toggle-track {
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+.dark .moon-bite {
+  cx: 17px;
+  cy: 6px;
 }
 
-.theme-toggle:active .toggle-thumb {
-  transform: scale(0.95);
+.dark .rays {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
 }
 
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--color-border-hover);
-  outline-offset: 2px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-@media (min-width: 768px) {
-  .theme-toggle {
-    width: 68px;
-    height: 36px;
-  }
-
-  .toggle-thumb {
-    width: 36px;
-    height: 36px;
-    top: 4px;
-    left: 2px;
-  }
-
-  .theme-toggle.dark-mode .toggle-thumb {
-    left: 30px;
-  }
-
-  .icon {
-    font-size: 14px;
+@media (prefers-reduced-motion: reduce) {
+  .core,
+  .moon-bite,
+  .rays {
+    transition: none;
   }
 }
 </style>

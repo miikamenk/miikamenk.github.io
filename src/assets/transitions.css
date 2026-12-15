@@ -1,42 +1,70 @@
-/* Page transition animations for RouterView */
+/* Route transitions */
 .page-enter-active,
 .page-leave-active {
-  transition: all 0.3s var(--ease-smooth);
+  transition:
+    opacity 0.25s var(--ease-smooth),
+    transform 0.3s var(--ease-smooth);
 }
 
 .page-enter-from {
   opacity: 0;
-  transform: translateY(20px) scale(0.98);
+  transform: translateY(12px);
 }
 
 .page-leave-to {
   opacity: 0;
-  transform: translateY(-20px) scale(1.02);
+  transform: translateY(-8px);
 }
 
-/* Smooth fade transition for content changes */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s var(--ease-smooth);
+/* View Transitions: theme toggle reveals as a growing circle (clip-path set in JS) */
+html[data-vt] *,
+html[data-vt] *::before,
+html[data-vt] *::after {
+  transition: none !important;
 }
 
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
+html[data-vt='theme']::view-transition-old(root),
+html[data-vt='theme']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-/* Slide transition for mobile menu */
-.slide-enter-active,
-.slide-leave-active {
-  transition: all 0.3s var(--ease-smooth);
+html[data-vt='theme']::view-transition-new(root) {
+  z-index: 2;
 }
 
-.slide-enter-from {
-  opacity: 0;
-  transform: translateY(-10px);
+/* language switch: blur + slide cross-fade */
+html[data-vt='lang']::view-transition-old(root) {
+  animation: vt-lang-out 0.22s var(--ease-smooth) both;
 }
 
-.slide-leave-to {
-  opacity: 0;
-  transform: translateY(-10px);
+html[data-vt='lang']::view-transition-new(root) {
+  animation: vt-lang-in 0.38s var(--ease-smooth) both;
+}
+
+@keyframes vt-lang-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-lang-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: opacity 0.15s;
+  }
+  .page-enter-from,
+  .page-leave-to {
+    transform: none;
+  }
 }
