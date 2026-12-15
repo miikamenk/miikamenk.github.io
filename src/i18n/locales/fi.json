@@ -4,34 +4,32 @@
     "projects": "Projektit",
     "contact": "Yhteystiedot"
   },
-  "home": {
-    "render": "Renderöi",
-    "edit": "Muokkaa"
-  },
   "projects": {
     "newest": "Uusin",
     "oldest": "Vanhin",
-    "uploaded": "Tehty:",
     "noImage": "Kuvaa ei ole saatavilla",
-    "reset": "Resetoi",
     "back": "Takaisin projekteihin",
-    "notFound": "Projektia ei löytynyt"
+    "notFound": "Projektia ei löytynyt",
+    "subtitle": "Elektroniikkaa, dotfileja ja muita juttuja joita olen rakentanut."
+  },
+  "lightbox": {
+    "open": "Avaa kuva",
+    "close": "Sulje",
+    "zoomIn": "Lähennä",
+    "zoomOut": "Loitonna",
+    "reset": "Palauta zoomaus",
+    "hint": "Vieritä tai nipistä zoomataksesi · tuplaklikkaa lähentääksesi · raahaa liikuttaaksesi · Esc sulkee"
   },
   "contact": {
-    "name": "Nimi",
+    "title": "Ota yhteyttä",
+    "subtitle": "Nopeiten minut tavoittaa sähköpostilla. Löydät minut myös GitHubista ja LinkedInistä.",
     "email": "Sähköposti",
-    "message": "Viesti",
-    "send": "Lähetä",
-    "sending": "Lähetetään…",
-    "errors": {
-      "nameRequired": "Syötä nimesi",
-      "emailRequired": "Syötä sähköpostiosoitteesi",
-      "emailInvalid": "Syötä kelvollinen sähköpostiosoite",
-      "messageRequired": "Syötä viestisi",
-      "fixErrors": "Korjaa yllä olevat virheet."
-    },
-    "success": "Kiitos! Viestisi on lähetetty.",
-    "error": "Jotain meni pieleen. Yritä uudelleen."
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "copy": "Kopioi",
+    "copied": "Kopioitu!",
+    "location": "Suomesta",
+    "reveal": "Näytä klikkaamalla"
   },
   "theme": {
     "toggle": "Vaihda teemaa",
@@ -41,30 +39,33 @@
   "language": {
     "switch": "Vaihda kieltä"
   },
-  "vimEmulator": {
+  "intro": {
     "title": "Hei, olen miikamenk",
     "subtitle": "Full-Stack ohjelmistokehittäjä Suomesta",
     "intro": "Tykkään haasteista ja olen aina innokas oppimaan uutta. Rakastan Vimiä ja Linuxia, koska voin muokata ja optimoida työkalut juuri haluamallani tavalla.",
     "hobbiesIntro": "Ohjelmoinnin ulkopuolella olen tykkään rakentaa ja suunnittella pienoiselektroniikkaa. Omat projektit usein sisältää:",
-    "tryTerminal": "Kokeile tätä interaktiivista Vim-emulaattoria ja tutustu sivustoni muuhun sisältöön!",
     "skills": {
       "hardware": "Laitteistosuunnittelu: mekaaniset näppäimistöt, hifi-laitteisto ja muuta pienoiselektroniikkaa.",
       "opensource": "Avoin lähdekoodi: Hyödyllisten ohjelmien suunnittelu ja hauskojen insinöörihaasteiden ratkaiseminen.",
       "tooling": "Työkalut: Hyvä osaaminen Linuxista, VIM:stä ja kehitystyön optimoinnissa."
     },
-    "keyboardWarning": "Muokkaustila vaatii fyysisen näppäimistön toimiakseen oikein.",
-    "viewProjects": "Näytä projektit",
-    "guide": {
-      "movement": "Liikkuminen",
-      "deleteLine": "(poista rivi)",
-      "diw": "(poista sisäinen sana)",
-      "delChar": "(poista kirjain)",
-      "edit": "muokkaa",
-      "insert": "(insert / kursorin alkuun)",
-      "append": "(appendoi)",
-      "exit": "poistu editointi moodista",
-      "deletes": "poista",
-      "newLine": "uusi rivi"
+    "findMe": "Löydät minut",
+    "tipLinks": "vinkki: vie kursori linkin päälle ja paina gx (tai ctrl+klikkaa / napauta)",
+    "tipSave": "tätä tiedostoa voi muokata, kokeile tallentaa se komennolla :w"
+  },
+  "nvim": {
+    "hintLeader": "pikanäppäimet",
+    "viewPage": "Avaa sivu",
+    "fullscreen": "koko näyttö",
+    "restart": "Paina mitä tahansa näppäintä käynnistääksesi nvimin uudelleen",
+    "dash": {
+      "find": "Etsi tiedosto",
+      "explorer": "Tiedostoselain",
+      "readme": "Tietoa minusta (README.md)",
+      "projects": "Projektit",
+      "mail": "Lähetä sähköpostia",
+      "help": "Lunttilappu",
+      "quit": "Lopeta"
     }
   }
 }

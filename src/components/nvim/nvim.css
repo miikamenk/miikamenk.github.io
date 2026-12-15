@@ -1,0 +1,1274 @@
+/* LazyVim look: tokyonight-day in light mode, tokyonight-night in dark mode */
+.nvim {
+  --nv-bg: #e1e2e7;
+  --nv-bg-dark: #d0d5e3;
+  --nv-bg-float: #d0d5e3;
+  --nv-bg-highlight: #c4c8da;
+  --nv-visual: #b7c1e3;
+  --nv-fg: #3760bf;
+  --nv-fg-dark: #6172b0;
+  --nv-fg-gutter: #a8aecb;
+  --nv-comment: #848cb5;
+  --nv-dark3: #8990b3;
+  --nv-border: #4094a3;
+  --nv-blue: #2e7de9;
+  --nv-blue0: #7890dd;
+  --nv-cyan: #007197;
+  --nv-magenta: #9854f1;
+  --nv-purple: #7847bd;
+  --nv-orange: #b15c00;
+  --nv-yellow: #8c6c3e;
+  --nv-green: #587539;
+  --nv-teal: #118c74;
+  --nv-red: #f52a65;
+  --nv-cursor: #3760bf;
+  --nv-search: rgba(46, 125, 233, 0.25);
+  --nv-search-cur: rgba(177, 92, 0, 0.35);
+  --nv-h1-bg: rgba(46, 125, 233, 0.12);
+  --nv-h2-bg: rgba(140, 108, 62, 0.12);
+  --nv-h3-bg: rgba(88, 117, 57, 0.12);
+  --nv-shadow: 0 24px 60px -12px rgba(30, 40, 80, 0.35);
+
+  --nv-font: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --nv-font-size: 14px;
+  --nv-tree-w: 30ch;
+}
+
+[data-theme='dark'] .nvim {
+  --nv-bg: #1a1b26;
+  --nv-bg-dark: #16161e;
+  --nv-bg-float: #16161e;
+  --nv-bg-highlight: #292e42;
+  --nv-visual: #283457;
+  --nv-fg: #c0caf5;
+  --nv-fg-dark: #a9b1d6;
+  --nv-fg-gutter: #3b4261;
+  --nv-comment: #565f89;
+  --nv-dark3: #545c7e;
+  --nv-border: #27a1b9;
+  --nv-blue: #7aa2f7;
+  --nv-blue0: #3d59a1;
+  --nv-cyan: #7dcfff;
+  --nv-magenta: #bb9af7;
+  --nv-purple: #9d7cd8;
+  --nv-orange: #ff9e64;
+  --nv-yellow: #e0af68;
+  --nv-green: #9ece6a;
+  --nv-teal: #1abc9c;
+  --nv-red: #f7768e;
+  --nv-cursor: #c0caf5;
+  --nv-search: rgba(61, 89, 161, 0.6);
+  --nv-search-cur: rgba(255, 158, 100, 0.5);
+  --nv-h1-bg: rgba(122, 162, 247, 0.12);
+  --nv-h2-bg: rgba(224, 175, 104, 0.12);
+  --nv-h3-bg: rgba(158, 206, 106, 0.12);
+  --nv-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+}
+
+.nvim {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--nv-bg);
+  color: var(--nv-fg);
+  font-family: var(--nv-font);
+  font-size: var(--nv-font-size);
+  font-variant-ligatures: none;
+  line-height: 1.6;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--nv-fg-gutter) 70%, transparent);
+  box-shadow: var(--nv-shadow);
+  outline: none;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nvim * {
+  font-weight: inherit;
+}
+
+.nvim b,
+.nvim strong {
+  font-weight: 700;
+}
+
+.nvim button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  min-height: 0;
+  min-width: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nvim kbd {
+  font-family: var(--nv-font);
+  font-size: 0.85em;
+  color: var(--nv-orange);
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* ---------- title bar ---------- */
+.nv-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 34px;
+  padding: 0 0.85rem;
+  background: var(--nv-bg-dark);
+  color: var(--nv-comment);
+  font-size: 12px;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.nv-titlebar .dots {
+  display: flex;
+  gap: 6px;
+}
+
+.nv-titlebar .dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--nv-red);
+  opacity: 0.85;
+}
+.nv-titlebar .dots i:nth-child(2) {
+  background: var(--nv-yellow);
+}
+.nv-titlebar .dots i:nth-child(3) {
+  background: var(--nv-green);
+}
+
+.nv-title {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--nv-fg-dark);
+}
+
+.nv-title-hint {
+  white-space: nowrap;
+}
+
+.narrow .nv-title-hint {
+  display: none;
+}
+
+/* ---------- bufferline ---------- */
+.nv-tabline {
+  display: flex;
+  height: 30px;
+  flex-shrink: 0;
+  background: var(--nv-bg-dark);
+  font-size: 13px;
+}
+
+.nv-tab-offset {
+  width: var(--nv-tree-w);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--nv-blue);
+  font-weight: 700;
+  border-right: 1px solid var(--nv-bg-dark);
+  background: var(--nv-bg-dark);
+}
+
+.nv-tabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nv-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.nvim .nv-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+  padding: 0 0.75ch 0 1.25ch;
+  color: var(--nv-dark3);
+  white-space: nowrap;
+  position: relative;
+  transition:
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.nvim .nv-tab:hover {
+  color: var(--nv-fg-dark);
+}
+
+.nvim .nv-tab.active {
+  background: var(--nv-bg);
+  color: var(--nv-fg);
+}
+
+.nvim .nv-tab.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--nv-blue);
+}
+
+.nv-tab .ico {
+  color: var(--nv-blue);
+}
+
+.nv-tab .close {
+  display: grid;
+  place-items: center;
+  width: 2ch;
+  height: 100%;
+  margin-left: 0.25ch;
+}
+
+.nv-tab .close .dot {
+  display: none;
+  color: var(--nv-green);
+  font-size: 10px;
+}
+
+.nv-tab.modified .close .dot {
+  display: block;
+}
+
+.nv-tab.modified .close .x {
+  display: none;
+}
+
+.nv-tab .close:hover .x {
+  color: var(--nv-red);
+}
+
+/* ---------- main area ---------- */
+.nv-main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.nv-body {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.nv-editor {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+.nv-editor .cm-editor {
+  height: 100%;
+}
+
+/* ---------- neo-tree ---------- */
+.nv-tree {
+  width: var(--nv-tree-w);
+  flex-shrink: 0;
+  background: var(--nv-bg-dark);
+  color: var(--nv-fg-dark);
+  overflow-y: auto;
+  user-select: none;
+  font-size: 13px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nv-fg-gutter) transparent;
+}
+
+.nv-tree-list {
+  padding: 4px 0;
+}
+
+.nv-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6ch;
+  padding: 0 1ch;
+  height: 24px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.nv-tree-row:hover {
+  background: color-mix(in srgb, var(--nv-bg-highlight) 60%, transparent);
+}
+
+.nv-tree.focused .nv-tree-row.cursor,
+.nv-tree-row.cursor {
+  background: var(--nv-bg-highlight);
+}
+
+.nv-tree:not(.focused) .nv-tree-row.cursor {
+  background: transparent;
+}
+
+.nv-tree-row .indent {
+  width: 1.4ch;
+  text-align: center;
+  color: var(--nv-fg-gutter);
+  flex-shrink: 0;
+}
+
+.nv-tree-row .branch {
+  margin-right: -0.4ch;
+}
+
+.nv-tree-row .chev {
+  display: flex;
+  color: var(--nv-dark3);
+  margin-right: -0.3ch;
+}
+
+.nv-tree-row .ico {
+  color: var(--nv-blue);
+}
+
+.nv-tree-row.kind-image .ico {
+  color: var(--nv-magenta);
+}
+
+.nv-tree-row.kind-readme .ico {
+  color: var(--nv-yellow);
+}
+
+.nv-tree-row.dir .name {
+  color: var(--nv-blue);
+}
+
+.nv-tree-row.root {
+  color: var(--nv-blue);
+  font-weight: 700;
+  padding-left: 1.5ch;
+}
+
+.nv-tree-row.root .name {
+  font-weight: 700;
+}
+
+.nv-tree-row.active .name {
+  color: var(--nv-orange);
+  font-weight: 700;
+}
+
+.narrow .nv-tree {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  width: min(80%, 34ch);
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.35);
+  font-size: 14px;
+}
+
+.narrow .nv-tree-row {
+  height: 34px;
+}
+
+.nv-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.nv-drawer-enter-active,
+.nv-drawer-leave-active {
+  transition:
+    transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.22s;
+}
+
+.nv-drawer-enter-from,
+.nv-drawer-leave-to {
+  opacity: 0;
+  transform: translateX(-12px);
+}
+
+.narrow .nv-drawer-enter-from,
+.narrow .nv-drawer-leave-to {
+  opacity: 1;
+  transform: translateX(-100%);
+}
+
+/* ---------- syntax (render-markdown-ish) ---------- */
+.nvim .tok-h1 {
+  color: var(--nv-blue);
+  font-weight: 700;
+}
+.nvim .tok-h2 {
+  color: var(--nv-yellow);
+  font-weight: 700;
+}
+.nvim .tok-h3 {
+  color: var(--nv-green);
+  font-weight: 700;
+}
+.nvim .tok-h4 {
+  color: var(--nv-teal);
+  font-weight: 700;
+}
+.nvim .tok-strong {
+  color: var(--nv-orange);
+  font-weight: 700;
+}
+.nvim .tok-em {
+  font-style: italic;
+  color: var(--nv-magenta);
+}
+.nvim .tok-strike {
+  text-decoration: line-through;
+}
+.nvim .tok-link {
+  color: var(--nv-teal);
+}
+.nvim .tok-url {
+  color: var(--nv-comment);
+}
+.nvim .tok-code {
+  color: var(--nv-green);
+  background: var(--nv-bg-highlight);
+  border-radius: 3px;
+}
+.nvim .tok-quote {
+  color: var(--nv-fg-dark);
+  font-style: italic;
+}
+.nvim .tok-mark {
+  color: var(--nv-orange);
+}
+.nvim .tok-comment {
+  color: var(--nv-comment);
+  font-style: italic;
+}
+.nvim .tok-tag {
+  color: var(--nv-red);
+}
+
+.nvim .cm-md-h1 {
+  background: var(--nv-h1-bg);
+}
+.nvim .cm-md-h2 {
+  background: var(--nv-h2-bg);
+}
+.nvim .cm-md-h3 {
+  background: var(--nv-h3-bg);
+}
+.nvim .cm-md-quote {
+  box-shadow: inset 3px 0 0 var(--nv-purple);
+}
+.nvim .cm-md-fence {
+  background: var(--nv-bg-dark);
+}
+.nvim .cm-frontmatter {
+  color: var(--nv-teal);
+  background: color-mix(in srgb, var(--nv-bg-dark) 60%, transparent);
+}
+.nvim .cm-frontmatter span {
+  color: inherit !important;
+  background: none !important;
+}
+
+.nvim .cm-url {
+  color: var(--nv-cyan);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--nv-cyan) 50%, transparent);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.nvim .cm-url span {
+  color: inherit !important;
+}
+
+.nvim .cm-nvim-numbers .cm-gutterElement {
+  min-width: 4ch;
+}
+
+.nvim .cm-current-nr {
+  color: var(--nv-orange);
+  font-weight: 700;
+}
+
+/* ---------- dashboard ---------- */
+.nv-dash {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+  overflow: auto;
+  container-type: inline-size;
+}
+
+.nv-logo {
+  margin: 0;
+  color: var(--nv-blue);
+  font-family: var(--nv-font);
+  font-size: clamp(5px, calc(100cqw / 72 / 0.6), 13px);
+  line-height: 1.15;
+  user-select: none;
+}
+
+.nv-logo span {
+  display: block;
+  white-space: pre;
+  animation: nv-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.nv-logo span:nth-child(n + 4) {
+  color: color-mix(in srgb, var(--nv-blue) 65%, var(--nv-magenta));
+}
+
+.nv-dash-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: min(100%, 44ch);
+}
+
+.nv-dash-items li {
+  animation: nv-rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.nvim .nv-dash-items button {
+  display: flex;
+  align-items: center;
+  gap: 1.5ch;
+  width: 100%;
+  padding: 0.3rem 1ch;
+  border-radius: 6px;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+.nvim .nv-dash-items button:hover,
+.nvim .nv-dash-items button:focus-visible {
+  background: var(--nv-bg-highlight);
+  outline: none;
+}
+
+.nv-dash-items .ico {
+  color: var(--nv-cyan);
+}
+
+.nv-dash-items .label {
+  flex: 1;
+  color: var(--nv-fg);
+}
+
+.nv-dash-items kbd {
+  color: var(--nv-orange);
+  font-size: 1em;
+}
+
+.nv-dash-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+  color: var(--nv-yellow);
+  font-size: 13px;
+  text-align: center;
+  animation: nv-rise 0.4s 0.55s both;
+}
+
+.nv-dash-footer b {
+  color: var(--nv-orange);
+}
+
+@keyframes nv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ---------- image buffer ---------- */
+.nv-image {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  min-height: 0;
+}
+
+.nvim .nv-image-btn {
+  display: flex;
+  min-height: 0;
+  max-height: 100%;
+  cursor: zoom-in;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nvim .nv-image-btn:hover {
+  transform: scale(1.015);
+}
+
+.nv-image img {
+  max-width: 100%;
+  max-height: calc(100% - 0px);
+  object-fit: contain;
+  display: block;
+  animation: nv-rise 0.35s both;
+}
+
+.nv-image-meta {
+  color: var(--nv-comment);
+  font-size: 12px;
+}
+
+.nvim .nv-float-action {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 0.6ch;
+  padding: 0.2rem 0.8ch;
+  font-size: 12px;
+  color: var(--nv-fg-dark);
+  background: var(--nv-bg-float);
+  border: 1px solid var(--nv-fg-gutter);
+  border-radius: 6px;
+  opacity: 0.85;
+  z-index: 5;
+  transition:
+    opacity 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.nvim .nv-float-action:hover {
+  opacity: 1;
+  color: var(--nv-blue);
+  border-color: var(--nv-blue);
+}
+
+/* ---------- lualine ---------- */
+.nv-statusline {
+  --mode: var(--nv-blue);
+  display: flex;
+  align-items: center;
+  height: 24px;
+  flex-shrink: 0;
+  background: var(--nv-bg-dark);
+  color: var(--nv-fg-dark);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nv-statusline.mode-insert {
+  --mode: var(--nv-green);
+}
+.nv-statusline.mode-visual {
+  --mode: var(--nv-magenta);
+}
+.nv-statusline.mode-replace {
+  --mode: var(--nv-red);
+}
+.nv-statusline.mode-command {
+  --mode: var(--nv-yellow);
+}
+
+.nv-statusline > span {
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+  height: 100%;
+  padding: 0 1ch;
+}
+
+.nv-statusline .sl-a {
+  background: var(--mode);
+  color: var(--nv-bg-dark);
+  font-weight: 700;
+  padding-right: 1.6ch;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+  transition: background-color 0.15s;
+}
+
+.nv-statusline .sl-b {
+  color: var(--mode);
+  background: var(--nv-bg-highlight);
+  margin-left: -8px;
+  padding-left: 2ch;
+  padding-right: 1.6ch;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+}
+
+.nv-statusline .sl-c {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nv-statusline .fname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nv-statusline .muted {
+  color: var(--nv-comment);
+}
+
+.nv-statusline .flag.mod {
+  color: var(--nv-green);
+}
+
+.nv-statusline .flag.ro {
+  color: var(--nv-red);
+}
+
+.nv-statusline .sl-x {
+  color: var(--nv-comment);
+}
+
+.nv-statusline .sl-y {
+  background: var(--nv-bg-highlight);
+  color: var(--mode);
+}
+
+.nv-statusline .sl-y.loc {
+  padding-left: 0;
+}
+
+.nv-statusline .sl-z {
+  background: var(--mode);
+  color: var(--nv-bg-dark);
+  font-weight: 700;
+}
+
+.narrow .nv-statusline .sl-b,
+.narrow .nv-statusline .sl-x,
+.narrow .nv-statusline .sl-z {
+  display: none;
+}
+
+/* ---------- cmdline ---------- */
+.nv-cmdline {
+  position: relative;
+  height: 24px;
+  flex-shrink: 0;
+  background: var(--nv-bg);
+  font-size: 13px;
+}
+
+.nv-vimpanel,
+.nv-own-cmd {
+  position: absolute;
+  inset: 0;
+}
+
+.nv-vimpanel .cm-panels {
+  position: static !important;
+  background: transparent !important;
+  border: none !important;
+  color: var(--nv-fg);
+}
+
+.nv-vimpanel .cm-vim-panel {
+  padding: 0 1ch;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  font-family: var(--nv-font);
+}
+
+.nv-vimpanel .cm-vim-panel input,
+.nv-own-cmd input {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--nv-fg);
+  font: inherit;
+  min-height: 0;
+  padding: 0;
+  flex: 1;
+  caret-color: var(--nv-fg);
+}
+
+.nv-vimpanel .cm-vim-message {
+  color: var(--nv-red) !important;
+}
+
+.nv-own-cmd {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 1ch;
+}
+
+/* ---------- extra keys (touch) ---------- */
+.nv-extra-keys {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  flex-shrink: 0;
+  background: var(--nv-bg-dark);
+  border-top: 1px solid var(--nv-bg-highlight);
+}
+
+.nvim .nv-extra-keys button {
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--nv-fg-dark);
+  font-size: 13px;
+  touch-action: manipulation;
+  transition: background-color 0.1s;
+}
+
+.nvim .nv-extra-keys button:active,
+.nvim .nv-extra-keys button.on {
+  background: var(--nv-bg-highlight);
+  color: var(--nv-blue);
+}
+
+/* ---------- floats ---------- */
+.nv-box {
+  position: relative;
+  background: var(--nv-bg-float);
+  border: 1px solid var(--nv-border);
+  border-radius: 8px;
+}
+
+.nv-box-title {
+  position: absolute;
+  top: -0.75em;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 1ch;
+  background: var(--nv-bg-float);
+  color: var(--nv-border);
+  font-size: 12px;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.nv-float-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* picker */
+.nv-picker {
+  display: flex;
+  gap: 1ch;
+  width: min(100%, 52ch);
+  height: min(75%, 30rem);
+}
+
+.nv-picker.with-preview {
+  width: min(100%, 120ch);
+}
+
+.nv-picker-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.nv-picker-input {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding: 0.35rem 1ch;
+  flex-shrink: 0;
+}
+
+.nv-picker-input .prompt {
+  color: var(--nv-orange);
+}
+
+.nv-picker-input input {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--nv-fg);
+  font: inherit;
+  padding: 0;
+}
+
+.nv-picker-input input:focus-visible {
+  box-shadow: none;
+  outline: none;
+}
+
+.nv-picker-input .count {
+  color: var(--nv-comment);
+  font-size: 12px;
+}
+
+.nv-picker-list {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.nv-picker-list li {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding: 0.15rem 1.25ch;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nv-picker-list li.sel {
+  background: var(--nv-bg-highlight);
+  box-shadow: inset 2px 0 0 var(--nv-orange);
+}
+
+.nv-picker-list .ico {
+  color: var(--nv-blue);
+}
+
+.nv-picker-list .hit {
+  color: var(--nv-orange);
+  font-weight: 700;
+}
+
+.nv-picker-list .empty {
+  color: var(--nv-comment);
+  cursor: default;
+}
+
+.nv-picker-preview {
+  flex: 1.3;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.nv-picker-preview pre {
+  margin: 0;
+  padding: 0.75rem 1.25ch;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--nv-fg-dark);
+  white-space: pre-wrap;
+}
+
+.nv-picker-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: auto;
+  padding: 0.75rem;
+}
+
+/* which-key */
+.nv-whichkey {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(24px + 24px + 0.5rem);
+  z-index: 30;
+  padding: 0.9rem 1.5ch 0.4rem;
+  max-height: 60%;
+  overflow-y: auto;
+}
+
+.narrow .nv-whichkey,
+.touch .nv-whichkey {
+  bottom: calc(24px + 24px + 40px + 0.5rem);
+}
+
+.nv-wk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(26ch, 1fr));
+  column-gap: 3ch;
+}
+
+.nvim .nv-wk-item {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding: 0.1rem 0.5ch;
+  border-radius: 4px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.nvim .nv-wk-item:hover {
+  background: var(--nv-bg-highlight);
+}
+
+.nv-wk-item .k {
+  color: var(--nv-orange);
+  min-width: 2ch;
+  text-align: right;
+}
+
+.nv-wk-item .arrow {
+  color: var(--nv-comment);
+}
+
+.nv-wk-item .d {
+  color: var(--nv-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nv-wk-item.group .d {
+  color: var(--nv-magenta);
+}
+
+.nv-wk-footer {
+  display: flex;
+  justify-content: center;
+  gap: 3ch;
+  margin-top: 0.4rem;
+  color: var(--nv-comment);
+  font-size: 12px;
+}
+
+.touch .nv-wk-item {
+  padding: 0.35rem 0.5ch;
+}
+
+/* notifications */
+.nv-notes {
+  position: absolute;
+  top: calc(34px + 30px + 0.5rem);
+  right: 0.75rem;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  pointer-events: none;
+  max-width: min(60ch, calc(100% - 1.5rem));
+}
+
+.nv-note {
+  --c: var(--nv-blue);
+  pointer-events: auto;
+  cursor: pointer;
+  background: var(--nv-bg-float);
+  border: 1px solid var(--c);
+  border-radius: 8px;
+  padding: 0.35rem 1.25ch 0.45rem;
+  font-size: 12.5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  min-width: 24ch;
+}
+
+.nv-note.error {
+  --c: var(--nv-red);
+}
+.nv-note.warn {
+  --c: var(--nv-yellow);
+}
+
+.nv-note-title {
+  color: var(--c);
+  font-weight: 700;
+}
+
+.nv-note-msg {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--nv-fg);
+}
+
+.nv-note-enter-active,
+.nv-note-leave-active {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.25s;
+}
+
+.nv-note-enter-from {
+  opacity: 0;
+  transform: translateX(24px);
+}
+
+.nv-note-leave-to {
+  opacity: 0;
+  transform: translateX(24px);
+}
+
+.nv-note-move {
+  transition: transform 0.25s;
+}
+
+/* lazy */
+.nv-lazy {
+  width: min(100%, 64ch);
+  max-height: 85%;
+  overflow-y: auto;
+  padding: 1rem 2ch;
+}
+
+.nv-lazy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1ch;
+  margin-bottom: 0.75rem;
+}
+
+.nv-lazy-actions span {
+  background: var(--nv-bg-highlight);
+  color: var(--nv-fg-dark);
+  padding: 0 1ch;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.nv-lazy-total {
+  color: var(--nv-fg-dark);
+}
+
+.nv-lazy-total b {
+  color: var(--nv-orange);
+}
+
+.nv-lazy-head {
+  margin-top: 0.5rem;
+  color: var(--nv-blue);
+  font-weight: 700;
+}
+
+.nv-lazy ul {
+  list-style: none;
+  padding: 0 0 0 1ch;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.nv-lazy .ok {
+  color: var(--nv-green);
+}
+
+.nv-lazy .ms {
+  color: var(--nv-comment);
+  margin-left: 1ch;
+}
+
+.nvim .nv-lazy-close {
+  color: var(--nv-comment);
+  font-size: 12px;
+}
+
+/* exit screen */
+.nv-exited {
+  position: absolute;
+  inset: 34px 0 0;
+  z-index: 60;
+  background: var(--nv-bg);
+  padding: 1rem 1.5ch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+
+.nv-exited .blink::after {
+  content: '█';
+  margin-left: 0.5ch;
+  animation: nv-blink 1s steps(1) infinite;
+}
+
+@keyframes nv-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* transitions */
+.nv-fade-enter-active,
+.nv-fade-leave-active {
+  transition: opacity 0.18s;
+}
+
+.nv-fade-enter-active .nv-box,
+.nv-fade-leave-active .nv-box {
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nv-fade-enter-from,
+.nv-fade-leave-to {
+  opacity: 0;
+}
+
+.nv-fade-enter-from .nv-box {
+  transform: scale(0.97) translateY(6px);
+}
+
+.nv-pop-enter-active,
+.nv-pop-leave-active {
+  transition:
+    opacity 0.15s,
+    transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nv-pop-enter-from,
+.nv-pop-leave-to {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@media (max-width: 767px) {
+  .nvim {
+    --nv-font-size: 13px;
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nvim *,
+  .nvim *::before,
+  .nvim *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

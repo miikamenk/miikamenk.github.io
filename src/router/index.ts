@@ -1,26 +1,24 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
-
-// Define the supported locales
-const defaultLocale = 'en'
-const supportedLocales = ['en', 'zh', 'fi']
+import i18n, { DEFAULT_LOCALE, isLocale } from '../i18n'
 
 const router = createRouter({
   history: createWebHashHistory(),
+  scrollBehavior: () => ({ top: 0 }),
   routes: [
-    // Routes with locale prefix
     {
-      path: '/:locale',
+      path: '/:locale(en|fi|zh)',
       children: [
-        {
-          path: '',
-          name: 'home',
-          component: HomeView,
-        },
+        { path: '', name: 'home', component: HomeView },
         {
           path: 'projects',
           name: 'projects',
           component: () => import('../views/ProjectsView.vue'),
+        },
+        {
+          path: 'projects/:slug',
+          name: 'project-detail',
+          component: () => import('../views/ProjectDetailView.vue'),
         },
         {
           path: 'contact',
@@ -32,59 +30,27 @@ const router = createRouter({
           name: 'about',
           component: () => import('../views/AboutView.vue'),
         },
-        {
-          path: 'projects/:slug',
-          name: 'project-detail',
-          component: () => import('../views/ProjectDetailView.vue'),
-        },
       ],
     },
-    // Fallback routes without locale (redirect to default locale)
-    {
-      path: '/',
-      redirect: `/${defaultLocale}`,
-    },
-    {
-      path: '/projects',
-      redirect: `/${defaultLocale}/projects`,
-    },
-    {
-      path: '/contact',
-      redirect: `/${defaultLocale}/contact`,
-    },
-    {
-      path: '/about',
-      redirect: `/${defaultLocale}/about`,
-    },
-    // Catch all for invalid locales
+    // anything without a (valid) locale gets the saved or default one prefixed
     {
       path: '/:pathMatch(.*)*',
       redirect: (to) => {
-        const firstSegment = to.path.split('/')[1]
-        if (firstSegment && !supportedLocales.includes(firstSegment)) {
-          return `/${defaultLocale}${to.path}`
-        }
-        return `/${defaultLocale}`
+        const saved = localStorage.getItem('locale')
+        const locale = isLocale(saved) ? saved : DEFAULT_LOCALE
+        const rest = to.path.replace(/^\/[a-z]{2}(?=\/|$)/, '').replace(/^\/$/, '')
+        return `/${locale}${rest}`
       },
     },
   ],
 })
 
-// Navigation guard to handle locale
-router.beforeEach((to, from, next) => {
-  const locale = to.params.locale as string
-
-  // Check if locale is supported
-  if (locale && supportedLocales.includes(locale)) {
-    // Store locale preference
+router.beforeEach((to) => {
+  const locale = to.params.locale
+  if (isLocale(locale)) {
     localStorage.setItem('locale', locale)
-    next()
-  } else if (!locale) {
-    // No locale in path, redirect to default locale
-    next({ name: to.name || 'home', params: { locale: defaultLocale } })
-  } else {
-    // Invalid locale, redirect to default locale
-    next({ name: to.name || 'home', params: { locale: defaultLocale } })
+    i18n.global.locale.value = locale
+    document.documentElement.lang = locale
   }
 })
 
