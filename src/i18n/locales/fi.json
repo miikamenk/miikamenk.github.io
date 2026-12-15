@@ -28,7 +28,8 @@
     "linkedin": "LinkedIn",
     "copy": "Kopioi",
     "copied": "Kopioitu!",
-    "location": "Suomesta"
+    "location": "Suomesta",
+    "reveal": "Näytä klikkaamalla"
   },
   "theme": {
     "toggle": "Vaihda teemaa",

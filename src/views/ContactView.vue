@@ -6,11 +6,22 @@ import { socials, type Social } from '@/data/socials'
 
 const { t } = useI18n()
 const copied = ref<string | null>(null)
+// the email is only decoded into the DOM after a click (see data/socials.ts)
+const revealed = ref(false)
 let copyTimer = 0
+
+const hidden = (s: Social) => s.id === 'email' && !revealed.value
+
+function onCardClick(e: Event, s: Social) {
+  if (!hidden(s)) return
+  e.preventDefault()
+  revealed.value = true
+}
 
 async function copy(s: Social) {
   try {
     await navigator.clipboard.writeText(s.handle)
+    revealed.value = true
     copied.value = s.id
     window.clearTimeout(copyTimer)
     copyTimer = window.setTimeout(() => (copied.value = null), 1800)
@@ -31,15 +42,22 @@ async function copy(s: Social) {
       <li v-for="(s, i) in socials" :key="s.id" :style="{ animationDelay: `${i * 70}ms` }">
         <a
           class="card"
-          :class="s.id"
-          :href="s.url"
+          :class="[s.id, { masked: hidden(s) }]"
+          :href="hidden(s) ? undefined : s.url"
           :target="s.id === 'email' ? undefined : '_blank'"
+          :role="hidden(s) ? 'button' : undefined"
+          :tabindex="hidden(s) ? 0 : undefined"
           rel="noopener"
+          @click="onCardClick($event, s)"
+          @keydown.enter="onCardClick($event, s)"
         >
           <span class="icon"><AppIcon :name="s.id" :size="22" /></span>
           <span class="text">
             <span class="label">{{ t(`contact.${s.id}`) }}</span>
-            <span class="handle">{{ s.handle }}</span>
+            <Transition name="swap" mode="out-in">
+              <span v-if="hidden(s)" key="h" class="handle hint">{{ t('contact.reveal') }}</span>
+              <span v-else key="v" class="handle">{{ s.handle }}</span>
+            </Transition>
           </span>
           <AppIcon name="arrow-right" :size="18" class="go" />
         </a>
@@ -169,6 +187,15 @@ async function copy(s: Social) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.card.masked {
+  cursor: pointer;
+}
+
+.handle.hint {
+  font-family: inherit;
+  color: var(--color-text-muted);
 }
 
 .go {

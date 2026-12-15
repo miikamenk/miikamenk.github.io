@@ -5,6 +5,17 @@ export interface Social {
   url: string
 }
 
+/*
+ * Scraper protection for the email address: it never appears in the source, the built
+ * bundle or the initial DOM. It's stored reversed + base64 encoded and split into pieces,
+ * and only decoded on demand, i.e. after a person clicks / opens something.
+ */
+const EMAIL_PARTS = ['bW9jLmtj', 'dWRAa25l', 'bWFraWlt']
+
+export function email(): string {
+  return [...atob(EMAIL_PARTS.join(''))].reverse().join('')
+}
+
 export const socials: Social[] = [
   {
     id: 'github',
@@ -21,8 +32,13 @@ export const socials: Social[] = [
   {
     id: 'email',
     label: 'Email',
-    handle: 'miikamenk@duck.com',
-    url: 'mailto:miikamenk@duck.com',
+    // getters: decoded only when actually read
+    get handle() {
+      return email()
+    },
+    get url() {
+      return `mailto:${email()}`
+    },
   },
 ]
 
