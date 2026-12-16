@@ -215,6 +215,47 @@ export function modifiableGuard(opts: {
 /* Structural editor theme (colors via CSS variables in nvim.css)      */
 /* ------------------------------------------------------------------ */
 
+/*
+ * drawSelection() paints the selection in a layer behind the text, so the
+ * cursor line's background (on the line element itself) hides it on that row.
+ * Repaint the selected part of each cursor line as an inline mark, which sits
+ * above the line background, like Visual over CursorLine in Neovim.
+ */
+const visualMark = Decoration.mark({ class: 'cm-visualOnCursorLine' })
+
+function cursorLineSelection(view: EditorView): DecorationSet {
+  const { doc, selection } = view.state
+  const marks: { from: number; to: number }[] = []
+  const seen = new Set<number>()
+  for (const r of selection.ranges) {
+    const line = doc.lineAt(r.head)
+    if (seen.has(line.number)) continue
+    seen.add(line.number)
+    for (const s of selection.ranges) {
+      const from = Math.max(s.from, line.from)
+      const to = Math.min(s.to, line.to)
+      if (from < to) marks.push({ from, to })
+    }
+  }
+  marks.sort((a, b) => a.from - b.from)
+  const builder = new RangeSetBuilder<Decoration>()
+  for (const m of marks) builder.add(m.from, m.to, visualMark)
+  return builder.finish()
+}
+
+export const selectionOverCursorLine = ViewPlugin.fromClass(
+  class {
+    decorations: DecorationSet
+    constructor(view: EditorView) {
+      this.decorations = cursorLineSelection(view)
+    }
+    update(u: ViewUpdate) {
+      if (u.selectionSet || u.docChanged) this.decorations = cursorLineSelection(u.view)
+    }
+  },
+  { decorations: (v) => v.decorations },
+)
+
 export const nvimTheme = EditorView.theme({
   '&': { height: '100%', backgroundColor: 'var(--nv-bg)', color: 'var(--nv-fg)' },
   '&.cm-focused': { outline: 'none' },
@@ -236,6 +277,7 @@ export const nvimTheme = EditorView.theme({
   '.cm-gutterElement': { padding: '0 1ch 0 1.5ch !important', textAlign: 'right' },
   '.cm-activeLine': { backgroundColor: 'var(--nv-bg-highlight)' },
   '.cm-activeLineGutter': { backgroundColor: 'var(--nv-bg-highlight)' },
+  '.cm-visualOnCursorLine': { backgroundColor: 'var(--nv-visual)' },
   '.cm-selectionBackground, &.cm-focused .cm-selectionBackground, ::selection': {
     backgroundColor: 'var(--nv-visual) !important',
   },

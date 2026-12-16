@@ -39,6 +39,7 @@ import {
   nvimHighlight,
   nvimTheme,
   urlAt,
+  selectionOverCursorLine,
 } from './extensions'
 import NvimTree from './NvimTree.vue'
 import NvimDashboard from './NvimDashboard.vue'
@@ -212,6 +213,7 @@ function createState(buf: Buf, doc: string): EditorState {
       highlightActiveLine(),
       highlightActiveLineGutter(),
       drawSelection(),
+      selectionOverCursorLine,
       history(),
       keymap.of([...defaultKeymap, ...historyKeymap]),
       buf.kind === 'help' ? [] : markdown(),
